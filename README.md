@@ -1,8 +1,8 @@
 # ArtistHub 🎨
 
-**Il Marketplace Artigianale Italiano**
+**Il Marketplace Artigianale Italiano - Piattaforma E-commerce Multi-vendor**
 
-ArtistHub è una piattaforma e-commerce dedicata a artisti, artigiani e piccole aziende italiane per vendere i propri prodotti artigianali online.
+ArtistHub è una piattaforma e-commerce completa e moderna dedicata ad artisti, artigiani e piccole aziende italiane per vendere i propri prodotti artigianali online. Si tratta di una soluzione marketplace multi-vendor che consente a venditori indipendenti e aziende di gestire le proprie attività commerciali attraverso un'unica piattaforma integrata.
 
 ## ✨ Caratteristiche Principali
 
@@ -102,18 +102,46 @@ ArtistHub è disponibile in **Italiano** e **Inglese** con supporto per:
 
 ## 🛠️ Setup Locale
 
+### Prerequisiti
+
+- Node.js 18+ 
+- PostgreSQL (produzione) o SQLite (sviluppo)
+- npm o yarn
+
+### Installazione
+
 ```bash
 # Clona il repository
 git clone https://github.com/tuo-username/artist-hub.git
+cd artist-hub
 
-# Installa le dipendenze
+# Installa le dipendenze frontend
 npm install
 
-# Avvia il server di sviluppo
+# Installa le dipendenze server
+cd server && npm install && cd ..
+
+# Configura le variabili d'ambiente
+cp server/env.example server/.env
+# Modifica server/.env con le tue credenziali
+
+# Inizializza il database
+# Vedere database/README_SETUP.md per istruzioni dettagliate
+
+# Avvia il server backend (in un terminale)
+cd server && npm run dev
+
+# Avvia il frontend (in un altro terminale)
 npm run dev
 
-# Avvia l'app su http://localhost:3000
+# L'app è disponibile su http://localhost:3000
 ```
+
+### Database Setup
+
+Per dettagli completi sul setup del database, vedere:
+- [database/README_SETUP.md](database/README_SETUP.md)
+- [database/README.md](database/README.md)
 
 ## 📝 Credenziali Admin
 
@@ -135,7 +163,19 @@ L'accesso admin è disponibile per gestire:
 
 ## 📄 Licenza
 
-Proprietaria - Tutti i diritti riservati © 2024 ArtistHub
+Questo software è rilasciato sotto licenza NON COMMERCIALE. L'uso è consentito solo per scopi personali, educativi e di ricerca.
+
+**⚠️ USO COMMERCIALE VIETATO**
+
+- Il software NON può essere utilizzato per scopi commerciali senza autorizzazione esplicita
+- Non può essere venduto, redistribuito o utilizzato in attività commerciali
+- Richiede una licenza commerciale separata per uso aziendale
+
+Per informazioni su licenze commerciali, contatta: info@artisthub.it
+
+Vedi [LICENSE](LICENSE) e [LICENSE.md](LICENSE.md) per i dettagli completi.
+
+© 2024 ArtistHub - Tutti i diritti riservati
 
 ## 🤝 Contatti
 
@@ -143,6 +183,24 @@ Proprietaria - Tutti i diritti riservati © 2024 ArtistHub
 - 📧 Email: info@artisthub.it
 - 📱 Supporto: support@artisthub.it
 - 💬 Social: [@artisthub](https://twitter.com/artisthub)
+
+---
+
+## ⚠️ Avviso Legale e Restrizioni d'Uso
+
+Questo è un progetto di **apprendimento e sviluppo personale**. Il software è protetto da copyright e rilasciato sotto licenza non commerciale.
+
+### Restrizioni
+- ❌ **VIETATO** uso commerciale senza licenza
+- ❌ **VIETATO** pubblicare su repository pubblici
+- ❌ **VIETATO** redistribuire o vendere
+- ✅ Permesso uso personale ed educativo
+- ✅ Permesso studio e modifica per scopi non commerciali
+
+### Per Uso Commerciale
+Se sei interessato a utilizzare questo software per scopi commerciali, contatta: info@artisthub.it
+
+Vedi i file [LICENSE](LICENSE) e [LICENSE.md](LICENSE.md) per dettagli completi.
 
 ---
 

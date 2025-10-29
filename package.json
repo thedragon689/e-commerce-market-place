@@ -2,6 +2,13 @@
   "name": "e-commerce-artisthub",
   "version": "0.1.0",
   "private": true,
+  "description": "ArtistHub - Il Marketplace Artigianale Italiano - Piattaforma E-commerce Multi-vendor",
+  "author": "ArtistHub",
+  "license": "UNLICENSED - Proprietary - Non-Commercial Use Only",
+  "repository": {
+    "type": "git",
+    "url": "private"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
