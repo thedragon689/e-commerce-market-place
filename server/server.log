@@ -1,0 +1,10 @@
+
+> e-commerce-server@1.0.0 dev
+> ts-node-dev --respawn --transpile-only src/index.ts
+
+[INFO] 18:42:27 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 5.9.3)
+Missing baseUrl in compilerOptions. tsconfig-paths will be skipped
+✅ Database SQLite inizializzato con dati di test
+🚀 Server in esecuzione sulla porta 3003
+🔐 Auth API: http://localhost:3003/api/auth
+✅ Database inizializzato

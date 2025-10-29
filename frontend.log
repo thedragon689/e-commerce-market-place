@@ -1,0 +1,24 @@
+
+> e-commerce-artisthub@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.33
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.2s
+ ○ Compiling / ...
+
+warn - Your `content` configuration includes a pattern which looks like it's accidentally matching all of `node_modules` and can cause serious performance issues.
+warn - Pattern: `./**/*.ts`
+warn - See our documentation for recommendations:
+warn - https://tailwindcss.com/docs/content-configuration#pattern-recommendations
+ ✓ Compiled / in 9.2s (401 modules)
+ GET / 200 in 9437ms
+ GET / 200 in 17ms
+ ○ Compiling /company-dashboard ...
+ ✓ Compiled /company-dashboard in 607ms (506 modules)
+ ✓ Compiled in 559ms (334 modules)
+ ✓ Compiled in 534ms (334 modules)
+ ✓ Compiled in 599ms (307 modules)
+[?25h
