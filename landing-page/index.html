@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtistHub - Il Motore di Ricerca per Aziende Artigianali Italiane</title>
+    <meta name="description" content="Scopri migliaia di aziende artigianali italiane. Cerca per settore, regione o nome. Il marketplace dedicato all'artigianato italiano.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Primary Colors - dalla palette ArtistHub */
+            /* Primary: hsl(221.2, 83.2%, 53.3%) = #3b82f6 */
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-foreground: #eff6ff;
+            
+            /* Theme Color - dal manifest.json */
+            --theme-purple: #8b5cf6;
+            --purple-600: #8b5cf6;
+            --purple-700: #7c3aed;
+            --purple-foreground: #faf5ff;
+            
+            /* Blue Scale - allineato con primary */
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-200: #bfdbfe;
+            --blue-300: #93c5fd;
+            --blue-400: #60a5fa;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --blue-700: #1d4ed8;
+            
+            /* Purple Scale - allineato con theme color */
+            --purple-50: #faf5ff;
+            --purple-100: #f3e8ff;
+            --purple-200: #e9d5ff;
+            --purple-300: #d8b4fe;
+            --purple-400: #c084fc;
+            --purple-500: #a855f7;
+            --purple-600: #8b5cf6;
+            --purple-700: #7c3aed;
+            
+            /* Accent Colors - dalla palette del sito */
+            --cyan-500: #06b6d4;
+            --pink-500: #ec4899;
+            
+            /* Gray Scale */
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            
+            /* Status Colors */
+            --yellow-50: #fefce8;
+            --yellow-400: #facc15;
+            --yellow-500: #eab308;
+            
+            --white: #ffffff;
+            
+            /* Border */
+            --border: #e5e7eb;
+            --border-hover: #c084fc;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            /* Background gradient coerente con il sito - versione light */
+            background: linear-gradient(to bottom right, var(--blue-50), var(--purple-50), var(--blue-100));
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-section img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            /* Gradient coerente: primary blue -> theme purple */
+            background: linear-gradient(to right, var(--primary), var(--theme-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-top: -4px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 4rem 1rem;
+        }
+
+        .hero-container {
+            max-width: 64rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+
+        .hero-title span {
+            /* Gradient coerente: primary blue -> theme purple */
+            background: linear-gradient(to right, var(--primary), var(--theme-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 42rem;
+            margin: 0 auto 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 2px solid var(--blue-200);
+            transition: border-color 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--theme-purple);
+        }
+
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--gray-400);
+            margin-left: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem;
+            font-size: 1.125rem;
+            border: 0;
+            outline: none;
+        }
+
+        .search-clear {
+            width: 20px;
+            height: 20px;
+            color: var(--gray-400);
+            margin-right: 1rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .search-clear:hover {
+            color: var(--gray-600);
+        }
+
+        /* Settori */
+        .settori-section {
+            max-width: 72rem;
+            margin: 3rem auto 0;
+        }
+
+        .settori-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .settori-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .settori-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .settori-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .settori-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        .settore-button {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid var(--blue-200);
+            background: var(--white);
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+            transform: scale(1);
+        }
+
+        .settore-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: var(--purple-400);
+        }
+
+        .settore-button.active {
+            /* Gradient coerente: primary blue -> theme purple */
+            background: linear-gradient(to bottom right, var(--primary), var(--theme-purple));
+            color: var(--white);
+            border-color: transparent;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .settore-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .settore-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* Results Section */
+        .results-section {
+            padding: 3rem 1rem;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .results-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .clear-filters {
+            font-size: 0.875rem;
+            color: var(--theme-purple);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .clear-filters:hover {
+            color: var(--purple-700);
+        }
+
+        .clear-filters.hidden {
+            display: none;
+        }
+
+        .aziende-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .aziende-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .aziende-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .azienda-card {
+            background: var(--white);
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid var(--gray-100);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .azienda-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .azienda-card:hover .azienda-name {
+            color: var(--theme-purple);
+        }
+
+        .azienda-content {
+            padding: 1.5rem;
+        }
+
+        .azienda-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .azienda-info {
+            flex: 1;
+        }
+
+        .azienda-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+            transition: color 0.2s;
+        }
+
+        .azienda-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .azienda-location svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .azienda-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: var(--yellow-50);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .azienda-rating svg {
+            width: 16px;
+            height: 16px;
+            color: var(--yellow-400);
+            fill: currentColor;
+        }
+
+        .azienda-rating span {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .azienda-settore {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: linear-gradient(to right, var(--blue-100), var(--purple-100));
+            color: var(--purple-700);
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+        }
+
+        .azienda-desc {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .azienda-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .azienda-products {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .azienda-products strong {
+            font-weight: 500;
+        }
+
+        .azienda-button {
+            padding: 0.5rem 1rem;
+            /* Gradient coerente: primary blue -> theme purple */
+            background: linear-gradient(to right, var(--primary), var(--theme-purple));
+            color: var(--white);
+            border-radius: 0.5rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            transform: scale(1);
+        }
+
+        .azienda-button:hover {
+            background: linear-gradient(to right, var(--primary-hover), var(--purple-700));
+            transform: scale(1.05);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .empty-state svg {
+            width: 96px;
+            height: 96px;
+            color: var(--gray-300);
+            margin: 0 auto 1rem;
+        }
+
+        .empty-state h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--gray-500);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: var(--white);
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .footer-text {
+            color: var(--gray-400);
+            font-size: 0.875rem;
+        }
+
+        .footer-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-contact {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray-800);
+            margin-top: 2rem;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--gray-400);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="logo.png" alt="ArtistHub Logo" onerror="this.style.display='none'">
+                    <div class="logo-text">
+                        <h1>ArtistHub</h1>
+                        <p>La tua idea, il tuo spazio</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <h2 class="hero-title">
+                Trova le migliori
+                <span> Aziende Artigianali Italiane</span>
+            </h2>
+            <p class="hero-subtitle">
+                Scopri centinaia di artigiani e piccole imprese in tutta Italia. 
+                Ogni creazione racconta una storia di tradizione e passione.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Cerca per nome, regione o descrizione..."
+                        autocomplete="off"
+                    >
+                    <button id="clearSearch" class="search-clear hidden" type="button">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settori -->
+        <div class="settori-section">
+            <h3 class="settori-title">Cerca per Settore</h3>
+            <div class="settori-grid" id="settoriGrid"></div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        <div class="results-container">
+            <div class="results-header">
+                <h3 class="results-title" id="resultsTitle">6 Aziende Trovate</h3>
+                <button id="clearFilters" class="clear-filters hidden" type="button">Rimuovi filtri</button>
+            </div>
+
+            <div class="aziende-grid" id="aziendeGrid"></div>
+
+            <div id="emptyState" class="empty-state hidden">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <h4>Nessuna azienda trovata</h4>
+                <p>Prova a modificare i filtri o la ricerca per trovare altre aziende artigianali.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="logo.png" alt="ArtistHub" onerror="this.style.display='none'">
+                        <h3>ArtistHub</h3>
+                    </div>
+                    <p class="footer-text">
+                        Il marketplace dedicato all'artigianato italiano. 
+                        Ogni creazione racconta una storia.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Risorse</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Diventa Artigiano</a></li>
+                        <li><a href="#">Guida per Aziende</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contatti</h4>
+                    <div class="footer-contact">
+                        <p>Email: info@arthub.it</p>
+                        <p>Supporto: support@arthub.it</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> ArtistHub. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dati
+        const SETTORI_ARTIGIANALI = [
+            { id: 'ceramica', name: 'Ceramica', icon: '🏺' },
+            { id: 'legno', name: 'Falegnameria & Ebanisteria', icon: '🪵' },
+            { id: 'tessile', name: 'Tessile & Sarta', icon: '🧵' },
+            { id: 'metallo', name: 'Metallurgia & Orafa', icon: '⚒️' },
+            { id: 'vetro', name: 'Vetreria', icon: '🔮' },
+            { id: 'cuoio', name: 'Pelletteria & Calzaturificio', icon: '👢' },
+            { id: 'carta', name: 'Cartapesta & Libri', icon: '📜' },
+            { id: 'pietra', name: 'Scultura & Lapidaria', icon: '🗿' },
+            { id: 'alimentare', name: 'Gastronomia Artigianale', icon: '🍝' },
+            { id: 'carta-carta', name: 'Carta e Carta', icon: '📄' },
+            { id: 'gesso', name: 'Gesso & Stucco', icon: '🪶' },
+            { id: 'altro', name: 'Altro', icon: '🎨' },
+        ];
+
+        const AZIENDE = [
+            {
+                id: '1',
+                nome: 'Ceramiche Artistiche Toscane',
+                settore: 'ceramica',
+                regione: 'Toscana',
+                descrizione: 'Creazioni in ceramica tradizionale toscana. Ogni pezzo è unico e realizzato a mano.',
+                rating: 4.8,
+                prodotti: 45,
+            },
+            {
+                id: '2',
+                nome: 'Ebanisteria Veneta',
+                settore: 'legno',
+                regione: 'Veneto',
+                descrizione: 'Mobili e complementi d\'arredo realizzati con legni pregiati del territorio veneto.',
+                rating: 4.9,
+                prodotti: 32,
+            },
+            {
+                id: '3',
+                nome: 'Tessuti d\'Autore',
+                settore: 'tessile',
+                regione: 'Lombardia',
+                descrizione: 'Tessuti artigianali e abbigliamento su misura. Tradizione sartoriale italiana.',
+                rating: 4.7,
+                prodotti: 28,
+            },
+            {
+                id: '4',
+                nome: 'Oro & Argento Firenze',
+                settore: 'metallo',
+                regione: 'Toscana',
+                descrizione: 'Gioielli unici in oro e argento, realizzati secondo le antiche tecniche fiorentine.',
+                rating: 5.0,
+                prodotti: 67,
+            },
+            {
+                id: '5',
+                nome: 'Vetreria Murano',
+                settore: 'vetro',
+                regione: 'Veneto',
+                descrizione: 'Arte del vetro soffiato secondo la tradizione muranese. Opere uniche e personalizzate.',
+                rating: 4.9,
+                prodotti: 52,
+            },
+            {
+                id: '6',
+                nome: 'Pelletteria Artigiana',
+                settore: 'cuoio',
+                regione: 'Toscana',
+                descrizione: 'Borse, valigie e accessori in cuoio lavorato a mano. Qualità italiana garantita.',
+                rating: 4.8,
+                prodotti: 38,
+            },
+        ];
+
+        // Stato
+        let searchQuery = '';
+        let selectedSettore = null;
+
+        // Elementi DOM
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearch');
+        const settoriGrid = document.getElementById('settoriGrid');
+        const aziendeGrid = document.getElementById('aziendeGrid');
+        const resultsTitle = document.getElementById('resultsTitle');
+        const clearFiltersBtn = document.getElementById('clearFilters');
+        const emptyState = document.getElementById('emptyState');
+        const currentYearSpan = document.getElementById('currentYear');
+
+        // Inizializzazione
+        function init() {
+            currentYearSpan.textContent = new Date().getFullYear();
+            renderSettori();
+            renderAziende(AZIENDE);
+        }
+
+        // Render settori
+        function renderSettori() {
+            settoriGrid.innerHTML = SETTORI_ARTIGIANALI.map(settore => `
+                <button 
+                    class="settore-button ${selectedSettore === settore.id ? 'active' : ''}"
+                    data-settore="${settore.id}"
+                    type="button"
+                >
+                    <div class="settore-icon">${settore.icon}</div>
+                    <div class="settore-name">${settore.name}</div>
+                </button>
+            `).join('');
+
+            // Event listeners
+            settoriGrid.querySelectorAll('.settore-button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const settoreId = btn.dataset.settore;
+                    selectedSettore = selectedSettore === settoreId ? null : settoreId;
+                    filterAziende();
+                    renderSettori();
+                });
+            });
+        }
+
+        // Render aziende
+        function renderAziende(aziende) {
+            if (aziende.length === 0) {
+                aziendeGrid.innerHTML = '';
+                aziendeGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                resultsTitle.textContent = 'Nessun Risultato';
+            } else {
+                aziendeGrid.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                resultsTitle.textContent = `${aziende.length} Aziende Trovate`;
+                
+                aziendeGrid.innerHTML = aziende.map(azienda => {
+                    const settoreName = SETTORI_ARTIGIANALI.find(s => s.id === azienda.settore)?.name || azienda.settore;
+                    return `
+                        <div class="azienda-card">
+                            <div class="azienda-content">
+                                <div class="azienda-header">
+                                    <div class="azienda-info">
+                                        <h4 class="azienda-name">${azienda.nome}</h4>
+                                        <div class="azienda-location">
+                                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                            </svg>
+                                            <span>${azienda.regione}</span>
+                                        </div>
+                                    </div>
+                                    <div class="azienda-rating">
+                                        <svg viewBox="0 0 20 20">
+                                            <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"></path>
+                                        </svg>
+                                        <span>${azienda.rating}</span>
+                                    </div>
+                                </div>
+                                <div class="azienda-settore">${settoreName}</div>
+                                <p class="azienda-desc">${azienda.descrizione}</p>
+                                <div class="azienda-footer">
+                                    <div class="azienda-products">
+                                        <strong>${azienda.prodotti}</strong> prodotti
+                                    </div>
+                                    <button class="azienda-button" type="button">Vedi Dettagli</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Toggle clear filters button
+            if (selectedSettore || searchQuery.trim()) {
+                clearFiltersBtn.classList.remove('hidden');
+            } else {
+                clearFiltersBtn.classList.add('hidden');
+            }
+        }
+
+        // Filtra aziende
+        function filterAziende() {
+            let filtered = [...AZIENDE];
+
+            // Filtro per settore
+            if (selectedSettore) {
+                filtered = filtered.filter(a => a.settore === selectedSettore);
+            }
+
+            // Filtro per ricerca testuale
+            if (searchQuery.trim()) {
+                const query = searchQuery.toLowerCase();
+                filtered = filtered.filter(a =>
+                    a.nome.toLowerCase().includes(query) ||
+                    a.descrizione.toLowerCase().includes(query) ||
+                    a.regione.toLowerCase().includes(query)
+                );
+            }
+
+            renderAziende(filtered);
+        }
+
+        // Event listeners
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !searchQuery);
+            filterAziende();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            filterAziende();
+        });
+
+        clearFiltersBtn.addEventListener('click', () => {
+            selectedSettore = null;
+            searchInput.value = '';
+            searchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            filterAziende();
+            renderSettori();
+        });
+
+        // Inizializza al caricamento
+        init();
+    </script>
+</body>
+</html>
+
